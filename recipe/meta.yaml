@@ -13,8 +13,10 @@ source:
 
 
 build:
-  number: 5
+  number: 6
   script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  entry_points:
+    - asv = asv.__main__:main
 
 requirements:
   build:
@@ -52,6 +54,7 @@ test:
   commands:
     - python -c "from importlib.metadata import version; print('asv-runner', version('asv-runner'))"
     - pip check
+    - asv --version
 #  requires:
 #    - pytest
 #  files:
